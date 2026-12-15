@@ -410,10 +410,10 @@
   </tr>
 
   <tr>
-    <td><code>
+    <td>
       <ol>
-        <li>crontab -</li>
-        <li>ls /etc/cron*</li>
+        <li><code>crontab -</code></li>
+        <li><code>ls /etc/cron*</code></li>
       </ol>
     </td>
     <td>Automated jobs frequently explain: 
@@ -442,7 +442,7 @@
   </tr>
 
   <tr>
-    <td><code>cat</td>
+    <td><code>cat</code></td>
     <td>cat means concatenate.
       <ol>
         <li><b>cat > file.txt :</b> --> Create a File Using cat.<br>
@@ -498,9 +498,8 @@
  </tr>
 
  <tr>
-   <td><code>lsof -t -i :8080<br>
-   kill -9 $(lsof -t -i :8080)
-   </code>
+   <td><code>lsof -t -i :8080</code><br>
+   <code>kill -9 $(lsof -t -i :8080)</code>
    </td>
    <td>To find the process using port 8080 and kill it.</td>
  </tr>
@@ -551,9 +550,9 @@
  </tr>
 
  <tr>
-   <td><code>journalctl -k<br>
+   <td><code>journalctl -k</code><br>
 	   OR<br>
-	dmesg -T</code></td>
+	<code>dmesg -T</code></td>
    <td>Inspect kernel activity.</td>
  </tr>
 
@@ -1234,13 +1233,13 @@
 
 <tr>
 	<td><code>vgcreate</code></td>
-	<td>The <b>vgcreate</b> command is used in Linux to create a Volume Group (VG) within the Logical Volume Manager (LVM) architecture. It pools together one or more physical 		storage devices (Physical Volumes, or PVs) into a single, cohesive unit of storage space.
+	<td>The <b>vgcreate</b> command is used in Linux to create a Volume Group (VG) within the Logical Volume Manager (LVM) architecture. It pools together one or more physical<br> storage devices (Physical Volumes, or PVs) into a single, cohesive unit of storage space.
 	</td>
 </tr>
 
 <tr>
 	<td><code>pvs</code></td>
-	<td>The <b>pvs</b> command is used in Linux <b>LVM (Logical Volume Manager)</b> to display a quick, clean summary of your Physical Volumes (PVs). It gives you an immediate 		look at which physical drives or partitions are hooked into LVM, how much space they have, and which Volume Groups (VGs) they belong to.<br><b>Output: <br>--------</b><br>
+	<td>The <b>pvs</b> command is used in Linux <b>LVM (Logical Volume Manager)</b> to display a quick, clean summary of your Physical Volumes (PVs). It gives you an immediate <br>look at which physical drives or partitions are hooked into LVM, how much space they have, and which Volume Groups (VGs) they belong to.<br><b>Output: <br>--------</b><br>
 		<table>
 			<tr>
 				<th>PV</th>
@@ -1391,6 +1390,163 @@
 	<td><code>systemd-nspawn</code></td>
 	<td>The Linux command <b>systemd-nspawn</b> is a built-in utility that <b>spawns a command or an entire Linux operating system inside a lightweight namespace
 		container.</b>
+	</td>
+</tr>
+
+<tr>
+	<td><code>whois &lt;domain_name&gt;</code></td>
+	<td>Owner of the domain.<br><b>e.g</b><br>
+		<mark>whois google.com   --> </mark> you get a full block of information back, pulled directly from the domain’s official registration record.
+	</td>
+</tr>
+
+<tr>
+	<td><code>systemd-analyze blame</code></td>
+	<td>You get a full list back, every service that ran during your last boot, sorted from slowest to fastest. Each line names a specific service, <br>
+		followed by exactly how long it took to finish loading during startup.
+	</td>
+</tr>
+
+<tr>
+	<td><code>fzf</code></td>
+	<td>zf is a popular command-line fuzzy finder that lets you quickly search and select items such as files, directories, command history, Git branches,<br>
+		processes, and more from your terminal. It uses fuzzy matching, so you can type only parts of a name and still find what you're looking for.<br>
+		<b>Example:</b><br>
+		<ol>
+			<li><b>Search files:</b><br>
+				<mark>find . -type f | fzf </mark>
+			</li>
+			<li><b>Open selected file in Vim:</b><br>
+				<mark>vim $(find . -type f | fzf)</mark>
+			</li>
+			<li><b>Search command history: </b><br>
+				<mark>history | fzf</mark>
+			</li>
+			<li><b>Select a Git branch: </b><br>
+				<mark>git branch | fzf</mark>
+			</li>
+		</ol>
+	</td>
+</tr>
+
+<tr>
+	<td><code>su -c</code></td>
+	<td>su -c is used in Linux/Unix to run a command as another user (typically root) without starting an interactive shell.<br>
+		<b>Syntax:</b><br>
+		<mark>su -c "command"</mark><br>
+		<b>Example: </b><br>
+		<ol>
+			<li><b>Run a command as root: </b><br>
+				<mark>su -c "systemctl restart nginx"</mark>
+			</li>
+			<li>Run multiple commands</li>
+		</ol>
+	</td>
+</tr>
+
+<tr>
+	<td><code>tree</code></td>
+	<td>Instead of clicking through folders one by one, you immediately see the entire hierarchy.</td>
+</tr>
+
+<tr>
+	<td><code>ncdu /</code></td>
+	<td>You’ll get an interactive view showing: <br>
+		<ol>
+			<li> Largest directories </li>
+			<li> Largest files </li>
+			<li> Space consumption breakdown </li>
+		</ol>
+	</td>
+</tr>
+
+<tr>
+	<td><code>timeout</code></td>
+	<td>Instead of trusting a command to finish on its own, you can set an expiration date.<br>
+		<ul>
+			<li><mark>timeout 30 ping google.com   --> </mark>The command automatically stops after thirty seconds.</li>
+			<li><mark>timeout 5m python script.py </mark><li>
+		</ul>
+	</td>
+</tr>
+
+<tr>
+	<td><code>column</code></td>
+	<td>Organize the output.<br>
+		<mark>cat users.txt | column -t -s ","</mark>
+	</td>
+</tr>
+
+<tr>
+	<td><code>pv</code></td>
+	<td>Pipe viewer.  For large operation, you can see the process.<br>
+		<b>e.g:</b><br>
+		<mark>cat huge_backup.tar | pv | gzip > backup.tar.gz</mark><br>
+		You get:<br>
+		<ul>
+			<li> Throughput </li>
+			<li> Completion percentage </li>
+			<li> Estimated time remaining </li>
+			<li> Data processed </li>
+		</ul>
+	</td>
+</tr>
+
+<tr>
+	<td>systemd-analyze plot</td>
+	<td>systemd-analyze plot generates a graphical timeline of the boot process showing when each systemd service started and how long it took to initialize.<br>
+		It outputs an SVG graphic that visualizes service startup timing and boot dependencies.
+	</td>
+</tr>
+
+<tr>
+	<td><code>systemd-cgls</code></td>
+	<td>Display cgroup list.</td>
+</tr>
+
+<tr>
+	<td>systemd-cgtop</td>
+	<td>Display cgroup information like top command interface.</td>
+</tr>
+
+<tr>
+	<td>systemctl --user show-environment</td>
+	<td>Display systemd user environment. Set in: <br>
+		<mark>~/.config/environment.d</mark>
+	</td>
+</tr>
+
+<tr>
+	<td><code>systemd --user</code></td>
+	<td>start a new user systemd manager manually. We can't do it because a user manager must be started within a proper login session and cgroup hierarchy.</td>
+</tr>
+
+<tr>
+	<td><code>systemctl --user import-environment</code></td>
+	<td>Import .bashrc and .bash_profile.</td>
+</tr>
+
+<tr>
+	<td><code>loginctl show-user kumarip</code></td>
+	<td>loginctl is the correct tool to investigate whether you have a systemd user session.<br>
+		<mark>loginctl show-user kumarip   --> </mark>displays systemd-logind's view of the user account kumarip.<br>
+		<ul>
+			<li><mark>loginctl → </mark>utility to query and manage logins, sessions, seats, and users handled by systemd-logind.</li>
+			<li><mark>show-user → </mark>display detailed properties of a user.</li>
+			<li><mark>kumarip → </mark>the username whose information you want to inspect.</li>
+		</ul>
+	</td>
+</tr>
+
+<tr>
+	<td><code>date -d "+90 days"</code></td>
+	<td>What the Date Will Be in Exactly 90 Days.</td>
+</tr>
+
+<tr>
+	<td>bknod &lt;device_name&gt; &ltb/c&gt; major/minor_number<br>
+		<mark> b --> </mark>block device<br>
+		<mark>C --> </mark>char device
 	</td>
 </tr>
 </table>
